@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu | Ankush Gautam Restaurant</title>
+
+  <style>
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* NAVIGATION BAR */
+    nav {
+      background-color: rgba(0, 0, 0, 0.9);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(6px);
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #f8b400;
+      letter-spacing: 1px;
+      transition: color 0.3s ease;
+    }
+
+    .logo:hover {
+      color: #fff;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background-color: #f8b400;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .order-btn {
+      background-color: #f8b400;
+      color: #000;
+      padding: 10px 18px;
+      border-radius: 5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .order-btn:hover {
+      background: #fff;
+      color: #000;
+      transform: scale(1.05);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      background-color: #fff;
+      height: 3px;
+      width: 25px;
+      transition: 0.3s;
+    }
+
+    /* MENU SECTION */
+    .menu-section {
+      padding: 120px 60px 60px;
+      text-align: center;
+      background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)),
+        url("https://images.unsplash.com/photo-1600891963939-22fbe94d1488?auto=format&fit=crop&w=1600&q=80")
+        center/cover no-repeat;
+    }
+
+    .menu-section h1 {
+      font-size: 2.6rem;
+      color: #f8b400;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .menu-section p {
+      color: #ccc;
+      margin-bottom: 50px;
+      font-size: 1.1rem;
+    }
+
+    /* GRID CARDS */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .menu-item {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      overflow: hidden;
+      backdrop-filter: blur(6px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 25px rgba(248, 180, 0, 0.4);
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 2px solid #f8b400;
+    }
+
+    .menu-info {
+      padding: 20px;
+      text-align: left;
+    }
+
+    .menu-info h3 {
+      color: #f8b400;
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+    }
+
+    .menu-info p {
+      color: #ddd;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .menu-info .price {
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* FOOTER SECTION */
+    footer {
+      background: #000;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 80px 60px 30px;
+      margin-top: 100px;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+
+    .footer-column h3 {
+      color: #f8b400;
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer-column p {
+      color: #ccc;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-column ul li {
+      margin: 10px 0;
+    }
+
+    .footer-column ul li a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-column ul li a:hover {
+      color: #f8b400;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .social-icons a {
+      color: #fff;
+      font-size: 1.2rem;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #f8b400;
+      transform: scale(1.2);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 50px;
+      color: #aaa;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav {
+        padding: 15px 30px;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        background: #000;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 25px;
+        padding: 25px 0;
+        transform: translateY(-100%);
+        transition: transform 0.3s ease-in-out;
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      footer {
+        padding: 60px 25px 20px;
+      }
+
+      .menu-section {
+        padding: 100px 25px;
+      }
+    }
+
+    /* HAMBURGER ANIMATION */
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translateY(8px);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translateY(-8px);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="logo">Ankush Gautam Restaurant</div>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="order.html" class="order-btn">Order Now</a></li>
+    </ul>
+
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- MENU SECTION -->
+  <section class="menu-section">
+    <h1>Our Menu</h1>
+    <p>Explore our best-selling dishes prepared with love and passion.</p>
+
+    <div class="menu-grid">
+      <div class="menu-item">
+        <img src="https://images.unsplash.com/photo-1604152135912-04a022e23696?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="menu-info">
+          <h3>Margherita Pizza</h3>
+          <p>Classic cheesy pizza topped with fresh basil leaves.</p>
+          <span class="price">$11.99</span>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img src="biryani.jpg" alt="">
+        <div class="menu-info">
+          <h3>Chicken Biryani</h3>
+          <p>Fragrant basmati rice cooked with spiced chicken and herbs.</p>
+          <span class="price">$13.49</span>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img src="veg.jpg" alt="">
+        <div class="menu-info">
+          <h3>Veg Burger</h3>
+          <p>Crunchy vegetable patty layered with lettuce and cheese.</p>
+          <span class="price">$8.99</span>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img src="pasta.jpg" alt="">
+        <div class="menu-info">
+          <h3>Pasta Alfredo</h3>
+          <p>Creamy pasta tossed with mushrooms and parmesan cheese.</p>
+          <span class="price">$10.75</span>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="menu-info">
+          <h3>Grilled Sandwich</h3>
+          <p>Loaded with veggies, cheese, and grilled to perfection.</p>
+          <span class="price">$7.99</span>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img src="paneer.jpg" alt="">
+        <div class="menu-info">
+          <h3>Paneer Butter Masala</h3>
+          <p>Soft paneer cubes in rich buttery tomato sauce.</p>
+          <span class="price">$12.25</span>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img src="salad.avif" alt="">
+        <div class="menu-info">
+          <h3>Caesar Salad</h3>
+          <p>Fresh lettuce, croutons, and Caesar dressing topped with cheese.</p>
+          <span class="price">$9.49</span>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img src="rice.webp" alt="">
+        <div class="menu-info">
+          <h3>Fried Rice</h3>
+          <p>Stir-fried rice with vegetables and soy sauce flavors.</p>
+          <span class="price">$8.49</span>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img src="wings.jpg" alt="">
+        <div class="menu-info">
+          <h3>Chicken Wings</h3>
+          <p>Spicy and crispy wings served with creamy dip.</p>
+          <span class="price">$9.99</span>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img src="lava.webp" alt="">
+        <div class="menu-info">
+          <h3>Chocolate Lava Cake</h3>
+          <p>Warm chocolate cake with molten lava center.</p>
+          <span class="price">$6.99</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Ankush Gautam Restaurant</h3>
+        <p>Experience luxury dining with a blend of tradition and modern flavor. We serve love on every plate.</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="other-foods.html">Other Foods</a></li>
+          <li><a href="#">Gallery</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Contact Us</h3>
+        <p>📍 Front of Bidhanu Bajar 209214, Kanpur Nagar, India</p>
+        <p>📞 +91 9335435541</p>
+        <p>✉️ rg936073@gmail.com</p>
+
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2025 Ankush Gautam Restaurant | All Rights Reserved
+    </div>
+  </footer>
+
+  <!-- FONT AWESOME -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const hamburger = document.querySelector(".hamburger");
+    const navLinks = document.querySelector(".nav-links");
+
+    hamburger.addEventListener("click", () => {
+      hamburger.classList.toggle("active");
+      navLinks.classList.toggle("active");
+    });
+  </script>
+</body>
+</html>

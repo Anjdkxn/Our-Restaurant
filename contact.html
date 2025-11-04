@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Ankush Gautam Restaurant</title>
+
+  <!-- Font Awesome for icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <style>
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* NAVIGATION BAR */
+    nav {
+      background-color: rgba(0, 0, 0, 0.9);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(6px);
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #f8b400;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: #f8b400;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .order-btn {
+      background-color: #f8b400;
+      color: #000;
+      padding: 10px 18px;
+      border-radius: 5px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .order-btn:hover {
+      background: #fff;
+      transform: scale(1.05);
+      color: black;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      height: 3px;
+      width: 25px;
+      background-color: #fff;
+      transition: 0.3s;
+    }
+
+    /* CONTACT SECTION */
+    .contact-section {
+      padding: 140px 60px 60px;
+      background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)),
+                  url("https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+    }
+
+    .contact-section h1 {
+      text-align: center;
+      font-size: 2.8rem;
+      color: #f8b400;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    .contact-section p {
+      text-align: center;
+      color: #ccc;
+      font-size: 1.1rem;
+      margin-bottom: 50px;
+    }
+
+    .contact-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* CONTACT INFO */
+    .contact-info {
+      flex: 1 1 350px;
+      background: #111;
+      padding: 30px;
+      border-radius: 10px;
+    }
+
+    .contact-info h2 {
+      color: #f8b400;
+      margin-bottom: 20px;
+    }
+
+    .contact-info p {
+      color: #ccc;
+      margin: 10px 0;
+    }
+
+    .contact-info i {
+      color: #f8b400;
+      margin-right: 10px;
+    }
+
+    /* CONTACT FORM */
+    .contact-form {
+      flex: 1 1 500px;
+      background: #111;
+      padding: 30px;
+      border-radius: 10px;
+    }
+
+    .contact-form h2 {
+      color: #f8b400;
+      margin-bottom: 20px;
+    }
+
+    .contact-form form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 12px;
+      border-radius: 5px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      background: #222;
+      color: #fff;
+      resize: none;
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: #ccc;
+    }
+
+    .contact-form button {
+      background-color: #f8b400;
+      color: #000;
+      padding: 12px;
+      border-radius: 5px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact-form button:hover {
+      background: #fff;
+      transform: scale(1.05);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #000;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 80px 60px 30px;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+
+    .footer-column h3 {
+      color: #f8b400;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer-column p, .footer-column a {
+      color: #ccc;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: block;
+      margin: 5px 0;
+    }
+
+    .footer-column a:hover {
+      color: #f8b400;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 50px;
+      color: #aaa;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 20px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width:900px) {
+      nav {
+        padding: 15px 25px;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background: #000;
+        transform: translateY(-100%);
+        transition: transform 0.3s ease-in-out;
+        gap: 20px;
+        padding: 20px 0;
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .contact-section {
+        padding: 100px 25px 50px;
+      }
+
+      .contact-container {
+        flex-direction: column;
+      }
+
+      footer {
+        padding: 60px 25px 20px;
+      }
+    }
+
+    /* HAMBURGER ANIMATION */
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translateY(8px);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translateY(-8px);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="logo">Ankush Gautam Restaurant</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="order.html" class="order-btn">Order Now</a></li>
+    </ul>
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact-section">
+    <h1>Contact Us</h1>
+    <p>Have a question or want to place an order? Reach out to us and we’ll respond as soon as possible!</p>
+
+    <div class="contact-container">
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <h2>Get in Touch</h2>
+        <p><i class="fas fa-map-marker-alt"></i> Front of Bidhanu Bajar 209214, Kanpur Nagar, India</p>
+        <p><i class="fas fa-phone"></i> +91 9335435541</p>
+        <p><i class="fas fa-envelope"></i> rg936073@gmail.com</p>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form">
+        <h2>Send a Message</h2>
+        <form id="contactForm">
+          <input type="text" name="name" placeholder="Your Name" required>
+          <input type="email" name="email" placeholder="Your Email" required>
+          <textarea name="message" placeholder="Your Message" rows="6" required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Ankush Gautam Restaurant</h3>
+        <p>Experience luxury dining with a blend of tradition and modern flavor. We serve love on every plate.</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Contact Us</h3>
+        <p>📍 Front of Bidhanu Bajar 209214, Kanpur Nagar, India</p>
+        <p>📞 +91 9335435541</p>
+        <p>✉️ rg936073@gmail.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 Ankush Gautam Restaurant | All Rights Reserved
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Hamburger menu toggle
+    const hamburger = document.querySelector(".hamburger");
+    const navLinks = document.querySelector(".nav-links");
+
+    hamburger.addEventListener("click", () => {
+      hamburger.classList.toggle("active");
+      navLinks.classList.toggle("active");
+    });
+
+    // Contact form submit (demo alert)
+    const contactForm = document.getElementById("contactForm");
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Thank you! Your message has been sent.");
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>

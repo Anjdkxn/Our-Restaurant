@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ankush Gautam Restaurant</title>
+
+  <style>
+    /* RESET & BASE STYLES */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f5f5f5;
+    }
+
+    /* NAVIGATION BAR */
+    nav {
+      background-color: #000;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    /* LOGO */
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #f8b400;
+      letter-spacing: 1px;
+      transition: color 0.3s ease;
+    }
+
+    .logo:hover {
+      color: #fff;
+    }
+
+    /* NAV LINKS */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s ease, transform 0.2s ease;
+      position: relative;
+    }
+
+    /* Underline effect on hover */
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0;
+      height: 2px;
+      background: #f8b400;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ORDER NOW BUTTON */
+    .order-btn {
+      background: #f8b400;
+      color: #000;
+      padding: 10px 18px;
+      border-radius: 5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .order-btn:hover {
+      background: #fff;
+      color: #000;
+      transform: scale(1.05);
+    }
+
+    /* HAMBURGER MENU */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 6px;
+    }
+
+    .hamburger span {
+      background-color: #fff;
+      height: 3px;
+      width: 25px;
+      transition: 0.3s;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 900px) {
+      nav {
+        padding: 15px 30px;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: #000;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+        padding: 25px 0;
+        transform: translateY(-100%);
+        transition: transform 0.3s ease-in-out;
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* Hamburger animation */
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translateY(8px);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translateY(-8px);
+    }
+
+     /* HERO SECTION */
+    .hero {
+      height: 100vh;
+      width: 100%;
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url("https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1600&q=80")
+        center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #f8b400;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+      animation: fadeInDown 1s ease;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #eee;
+      max-width: 600px;
+      margin-bottom: 30px;
+      animation: fadeInUp 1.5s ease;
+    }
+
+    .hero .cta-btn {
+      background: #f8b400;
+      color: #000;
+      padding: 12px 25px;
+      font-size: 1rem;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s ease;
+      animation: fadeInUp 2s ease;
+    }
+
+    .hero .cta-btn:hover {
+      background: #fff;
+      color: #000;
+      transform: scale(1.05);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 900px) {
+      nav {
+        padding: 15px 30px;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: #000;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+        padding: 25px 0;
+        transform: translateY(-100%);
+        transition: transform 0.3s ease-in-out;
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+    }
+
+    /* Hamburger animation */
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translateY(8px);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translateY(-8px);
+    }
+
+    /* MENU SECTION */
+    .menu-section {
+      padding: 120px 60px 60px;
+      text-align: center;
+    }
+
+    .menu-section h1 {
+      font-size: 2.6rem;
+      color: #f8b400;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .menu-section p {
+      color: #ccc;
+      margin-bottom: 50px;
+      font-size: 1.1rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .menu-item {
+      background: #111;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .menu-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(248, 180, 0, 0.3);
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .menu-info {
+      padding: 20px;
+      text-align: left;
+    }
+
+    .menu-info h3 {
+      color: #f8b400;
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+    }
+
+    .menu-info p {
+      color: #ccc;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .menu-info .price {
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* RESPONSIVE NAVBAR */
+    @media (max-width: 900px) {
+      nav {
+        padding: 15px 30px;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        background: #000;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 25px;
+        padding: 25px 0;
+        transform: translateY(-100%);
+        transition: transform 0.3s ease-in-out;
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .menu-section {
+        padding: 100px 25px;
+      }
+    }
+
+    /* HAMBURGER ANIMATION */
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translateY(8px);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translateY(-8px);
+    }
+
+    /* BACKGROUND + MENU SECTION */
+    .menu-section {
+      padding: 120px 60px 60px;
+      text-align: center;
+      min-height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
+        url("https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1600&q=80")
+        center/cover no-repeat;
+    }
+
+    .menu-section h1 {
+      font-size: 2.6rem;
+      color: #f8b400;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .menu-section p {
+      color: #ccc;
+      margin-bottom: 50px;
+      font-size: 1.1rem;
+    }
+
+    /* GRID CARDS */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .menu-item {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      overflow: hidden;
+      backdrop-filter: blur(6px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 25px rgba(248, 180, 0, 0.4);
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 2px solid #f8b400;
+    }
+
+    .menu-info {
+      padding: 20px;
+      text-align: left;
+    }
+
+    .menu-info h3 {
+      color: #f8b400;
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+    }
+
+    .menu-info p {
+      color: #ddd;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .menu-info .price {
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav {
+        padding: 15px 30px;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        background: #000;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 25px;
+        padding: 25px 0;
+        transform: translateY(-100%);
+        transition: transform 0.3s ease-in-out;
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .menu-section {
+        padding: 100px 25px;
+      }
+    }
+
+    /* HAMBURGER ANIMATION */
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translateY(8px);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translateY(-8px);
+    }
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ankush Gautam Restaurant</title>
+
+  <style>
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* NAVIGATION BAR (Same as before) */
+    nav {
+      background-color: rgba(0, 0, 0, 0.9);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(6px);
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #f8b400;
+      letter-spacing: 1px;
+      transition: color 0.3s ease;
+    }
+
+    .logo:hover {
+      color: #fff;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background-color: #f8b400;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .order-btn {
+      background-color: #f8b400;
+      color: #000;
+      padding: 10px 18px;
+      border-radius: 5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .order-btn:hover {
+      background: #fff;
+      color: #000;
+      transform: scale(1.05);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      background-color: #fff;
+      height: 3px;
+      width: 25px;
+      transition: 0.3s;
+    }
+
+    /* -------------------- FOOTER -------------------- */
+    footer {
+      background: #000;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 80px 60px 30px;
+      margin-top: 100px;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+
+    .footer-column h3 {
+      color: #f8b400;
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer-column p {
+      color: #ccc;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-column ul li {
+      margin: 10px 0;
+    }
+
+    .footer-column ul li a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-column ul li a:hover {
+      color: #f8b400;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .social-icons a {
+      color: #fff;
+      font-size: 1.2rem;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #f8b400;
+      transform: scale(1.2);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 50px;
+      color: #aaa;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav {
+        padding: 15px 30px;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        background: #000;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 25px;
+        padding: 25px 0;
+        transform: translateY(-100%);
+        transition: transform 0.3s ease-in-out;
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      footer {
+        padding: 60px 25px 20px;
+      }
+    }
+
+    /* HAMBURGER ANIMATION */
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translateY(8px);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translateY(-8px);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">Ankush Gautam Restaurant</div>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="order.html" class="order-btn">Order Now</a></li>
+    </ul>
+
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+   <!-- HERO SECTION -->
+  <section class="hero">
+    <h1>Welcome to Ankush Gautam Restaurant</h1>
+    <p>Delight your senses with mouth-watering dishes crafted from the freshest ingredients and served with passion.</p>
+    <a href="menu.html" class="cta-btn">Explore Menu</a>
+  </section>
+
+   <!-- MENU SECTION -->
+  <section class="menu-section">
+    <h1>Our Delicious Menu</h1>
+    <p>Indulge in our chef’s specialties, made fresh every day with the finest ingredients.</p>
+
+    <div class="menu-grid">
+      <!-- CARD 1 -->
+      <div class="menu-item">
+        <img src="classic.jpg" alt="">
+        <div class="menu-info">
+          <h3>Classic Beef Burger</h3>
+          <p>Juicy grilled beef patty with melted cheese and fresh veggies.</p>
+          <span class="price">$9.99</span>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="menu-item">
+        <img src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="menu-info">
+          <h3>Italian Pasta</h3>
+          <p>Rich creamy sauce tossed with perfectly cooked pasta.</p>
+          <span class="price">$12.50</span>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="menu-item">
+        <img src="cheese.webp" alt="">
+        <div class="menu-info">
+          <h3>Cheese Burst Pizza</h3>
+          <p>Loaded with mozzarella cheese and fresh toppings.</p>
+          <span class="price">$10.99</span>
+        </div>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="menu-item">
+        <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="menu-info">
+          <h3>Fresh Garden Salad</h3>
+          <p>Healthy mix of greens, tomatoes, and vinaigrette dressing.</p>
+          <span class="price">$7.99</span>
+        </div>
+      </div>
+
+      <!-- CARD 5 -->
+      <div class="menu-item">
+        <img src="grilled.jpg" alt="">
+        <div class="menu-info">
+          <h3>Grilled Steak</h3>
+          <p>Tender, perfectly cooked steak served with sides.</p>
+          <span class="price">$18.99</span>
+        </div>
+      </div>
+
+      <!-- CARD 6 -->
+      <div class="menu-item">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="menu-info">
+          <h3>Chocolate Lava Cake</h3>
+          <p>Warm gooey chocolate cake with vanilla ice cream.</p>
+          <span class="price">$6.99</span>
+        </div>
+      </div>
+
+      <!-- CARD 7 -->
+      <div class="menu-item">
+        <img src="spicy.jpg" alt="">
+        <div class="menu-info">
+          <h3>Spicy Chicken Wings</h3>
+          <p>Hot and crispy wings glazed with our special sauce.</p>
+          <span class="price">$8.99</span>
+        </div>
+      </div>
+
+      <!-- CARD 8 -->
+      <div class="menu-item">
+        <img src="pizza.jpg" alt="">
+        <div class="menu-info">
+          <h3>Margherita Pizza</h3>
+          <p>Classic pizza with fresh basil, tomatoes, and mozzarella.</p>
+          <span class="price">$9.49</span>
+        </div>
+      </div>
+
+      <!-- CARD 9 -->
+      <div class="menu-item">
+        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="menu-info">
+          <h3>Seafood Platter</h3>
+          <p>A selection of grilled prawns, fish, and calamari.</p>
+          <span class="price">$19.99</span>
+        </div>
+      </div>
+
+      <!-- CARD 10 -->
+      <div class="menu-item">
+        <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="menu-info">
+          <h3>Fruit Dessert Bowl</h3>
+          <p>Fresh seasonal fruits with honey and mint dressing.</p>
+          <span class="price">$5.99</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- MENU SECTION -->
+  <section class="menu-section">
+    <h1>Chef's Specials</h1>
+    <p>Experience the finest flavors crafted with passion and perfection.</p>
+
+    <div class="menu-grid">
+      <!-- CARD 1 -->
+      <div class="menu-item">
+        <img src="bbq.jpg" alt="">
+        <div class="menu-info">
+          <h3>BBQ Ribs</h3>
+          <p>Smoky and tender ribs glazed in our secret BBQ sauce.</p>
+          <span class="price">$15.99</span>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="menu-item">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="menu-info">
+          <h3>Garlic Butter Shrimp</h3>
+          <p>Fresh shrimp sautéed in garlic butter and herbs.</p>
+          <span class="price">$14.50</span>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="menu-item">
+        <img src="spag.jpg" alt="">
+        <div class="menu-info">
+          <h3>Spaghetti Bolognese</h3>
+          <p>Rich meat sauce slow-cooked with Italian spices.</p>
+          <span class="price">$11.99</span>
+        </div>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="menu-item">
+        <img src="sushi.webp" alt="">
+        <div class="menu-info">
+          <h3>Sushi Platter</h3>
+          <p>Freshly rolled sushi with salmon, tuna, and avocado.</p>
+          <span class="price">$16.49</span>
+        </div>
+      </div>
+
+      <!-- CARD 5 -->
+      <div class="menu-item">
+        <img src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="menu-info">
+          <h3>Alfredo Pasta</h3>
+          <p>Creamy white sauce pasta with parmesan and garlic.</p>
+          <span class="price">$12.25</span>
+        </div>
+      </div>
+
+      <!-- CARD 6 -->
+      <div class="menu-item">
+        <img src="fry.jpg" alt="">
+        <div class="menu-info">
+          <h3>Vegetable Stir-Fry</h3>
+          <p>Colorful veggies tossed in soy-ginger glaze.</p>
+          <span class="price">$9.75</span>
+        </div>
+      </div>
+
+      <!-- CARD 7 -->
+      <div class="menu-item">
+        <img src="chicken.jpg" alt="">
+        <div class="menu-info">
+          <h3>Chicken Supreme Pizza</h3>
+          <p>Loaded with chicken, olives, and melted cheese.</p>
+          <span class="price">$10.99</span>
+        </div>
+      </div>
+
+      <!-- CARD 8 -->
+      <div class="menu-item">
+        <img src="salmon.avif" alt="">
+        <div class="menu-info">
+          <h3>Grilled Salmon</h3>
+          <p>Perfectly grilled salmon served with lemon butter sauce.</p>
+          <span class="price">$17.99</span>
+        </div>
+      </div>
+
+      <!-- CARD 9 -->
+      <div class="menu-item">
+        <img src="thai.jpg" alt="">
+        <div class="menu-info">
+          <h3>Thai Green Curry</h3>
+          <p>Spicy coconut curry with chicken and fresh herbs.</p>
+          <span class="price">$13.49</span>
+        </div>
+      </div>
+
+      <!-- CARD 10 -->
+      <div class="menu-item">
+        <img src="dessert.jpg" alt="">
+        <div class="menu-info">
+          <h3>Tiramisu Dessert</h3>
+          <p>Classic Italian dessert layered with mascarpone and cocoa.</p>
+          <span class="price">$6.99</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Ankush Gautam Restaurant</h3>
+        <p>
+          Experience luxury dining with a blend of tradition and modern flavor.  
+          We serve love on every plate with top-quality ingredients and passion.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="specials.html">Specials</a></li>
+          <li><a href="#">Gallery</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Contact Us</h3>
+        <p>📍 Front of Bidhanu Bajar 209214, Kanpur Nagar, India</p>
+        <p>📞 +91 9335435541 </p>
+        <p>✉️ rg936073@gmail.com</p>
+
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2025 Ankush Gautam Restaurant | All Rights Reserved
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+
+
+  </script>
+
+</body>
+</html>
